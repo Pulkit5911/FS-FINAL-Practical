@@ -1,0 +1,60 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export default function LibraryManager() {
+  const [books, setBooks] = useState([
+    { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald" },
+    { id: 2, title: "1984", author: "George Orwell" },
+    { id: 3, title: "To Kill a Mockingbird", author: "Harper Lee" },
+  ]);
+
+  const [search, setSearch] = useState("");
+
+  const removeBook = (id) => {
+    setBooks(books.filter((b) => b.id !== id));
+  };
+
+  const filteredBooks = books.filter(
+    (b) =>
+      b.title.toLowerCase().includes(search.toLowerCase()) ||
+      b.author.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="p-6 max-w-3xl mx-auto">
+      <h1 className="text-3xl font-bold mb-6 text-center">Library Management</h1>
+
+      <div className="mb-6 flex gap-3">
+        <Input
+          placeholder="Search by title or author..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      <div className="grid gap-4">
+        {filteredBooks.map((book) => (
+          <Card key={book.id} className="rounded-2xl shadow p-3">
+            <CardContent>
+              <h2 className="text-xl font-semibold">{book.title}</h2>
+              <p className="text-gray-600">by {book.author}</p>
+              <Button
+                variant="destructive"
+                className="mt-4"
+                onClick={() => removeBook(book.id)}
+              >
+                Remove Book
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+
+        {filteredBooks.length === 0 && (
+          <p className="text-center text-gray-500">No books found.</p>
+        )}
+      </div>
+    </div>
+  );
+}
